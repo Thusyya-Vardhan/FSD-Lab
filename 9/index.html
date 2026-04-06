@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html ng-app = "app">
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        input{border: 2px solid #ccc; padding: 6px;}
+        input:focus{border-color: blue; outline: none;}
+        .ng-dirty.ng-invalid{border-color: red;}
+        .ng-dirty.ng-valid{border-color: green;}
+    </style>
+</head>
+<body ng-controller="ctrl">
+
+    <form name="f" novalidate>
+        Name:<input ng-model="name" required><br>
+        Email:<input type="email" ng-model="email" required><br>
+        <button ng-click="submit()" ng-disabled="f.$invalid">Submit</button><br>
+    </form>
+
+    <p ng-if="done">Hello, {{name}}!</p>
+
+    <script>
+        angular.module('app',[]).controller('ctrl',function($scope){
+            $scope.submit=function(){
+                $scope.done= true;
+            }
+        })
+    </script>
+</body>
+</html>
