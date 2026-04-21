@@ -13,11 +13,11 @@
 
     <form name="f" novalidate>
         Name:<input ng-model="name" required><br>
-        Email:<input type="email" ng-model="email" required><br>
+        Age:<input type="number" ng-model="Age" min="0" max="100" required><br>
         <button ng-click="submit()" ng-disabled="f.$invalid">Submit</button><br>
     </form>
 
-    <p ng-if="done">Hello, {{name}}!</p>
+    <p ng-if="done">Hello {{name}}, your age is {{Age}}</p>
 
     <script>
         angular.module('app',[]).controller('ctrl',function($scope){
